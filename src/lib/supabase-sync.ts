@@ -34,6 +34,7 @@ import {
   type CategoryKind,
   type IconKey,
 } from "@/lib/categories-store";
+import { recordCategoryAudit } from "@/lib/category-audit";
 import {
   getState,
   hydrateState,
@@ -265,6 +266,9 @@ function syncFinance(prev: FinanceState, next: FinanceState) {
 
 function syncCategories(prev: Category[], next: Category[]) {
   if (!userId) return;
+  // Audit trail first: the before/after snapshot must survive even if the
+  // upsert below fails, so the user can still see what was attempted.
+  recordCategoryAudit(prev, next, userId);
   const { upserts, removed } = diff(prev, next);
   if (upserts.length)
     authedWrite("categories", (uid) =>

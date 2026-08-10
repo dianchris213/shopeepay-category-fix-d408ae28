@@ -6,6 +6,7 @@ import {
   ChevronRight,
   CloudCheck,
   Download,
+  FileClock,
   FolderTree,
   HelpCircle,
   Languages,
@@ -27,6 +28,7 @@ import {
 } from "lucide-react";
 
 import { BottomNav } from "@/components/BottomNav";
+import { CategoryAuditSheet } from "@/components/CategoryAuditSheet";
 import { CategoryManagerSheet } from "@/components/CategoryManagerSheet";
 import { ChangePasswordSheet } from "@/components/ChangePasswordSheet";
 import { ManageBillsSheet } from "@/components/ManageBillsSheet";
@@ -182,6 +184,7 @@ function SettingsPage() {
   const shopeeBalance = shopeePayAccount(state)?.amount ?? 0;
   const { t, lang } = useT();
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
   const [shopeeOpen, setShopeeOpen] = useState(false);
   const [walletsOpen, setWalletsOpen] = useState(false);
   const [billsOpen, setBillsOpen] = useState(false);
@@ -308,6 +311,15 @@ function SettingsPage() {
           sub={t("settings.categoriesSub")}
           Icon={FolderTree}
           onClick={() => setCategoriesOpen(true)}
+        >
+          <ChevronRight className="text-muted-foreground size-4" strokeWidth={1.8} />
+        </Row>
+        <Divider />
+        <Row
+          label={t("audit.title")}
+          sub={t("audit.tabRules")}
+          Icon={FileClock}
+          onClick={() => setAuditOpen(true)}
         >
           <ChevronRight className="text-muted-foreground size-4" strokeWidth={1.8} />
         </Row>
@@ -467,6 +479,7 @@ function SettingsPage() {
       <ChangePasswordSheet open={passwordOpen} onClose={() => setPasswordOpen(false)} />
       <ManageBillsSheet open={billsOpen} onClose={() => setBillsOpen(false)} />
       <ShopeePaySheet open={shopeeOpen} onClose={() => setShopeeOpen(false)} />
+      <CategoryAuditSheet open={auditOpen} onClose={() => setAuditOpen(false)} />
       <CategoryManagerSheet open={categoriesOpen} onClose={() => setCategoriesOpen(false)} />
       <ProfileSheet open={profileOpen} onClose={() => setProfileOpen(false)} />
       <SystemStatusSheet open={systemOpen} onClose={() => setSystemOpen(false)} />
