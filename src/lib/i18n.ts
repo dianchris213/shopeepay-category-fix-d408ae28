@@ -919,6 +919,9 @@ const id: Record<TranslationKey, string> = {
   "wap.send": "Kirim ke WhatsApp",
   "wap.copy": "Salin teks",
   "wap.copied": "Ringkasan disalin",
+  "wap.scope": "Dompet yang diekspor",
+  "wap.allWallets": "Semua dompet",
+  "wap.noWallets": "Belum ada dompet untuk dipilih.",
 
   "wa.transferTitle": "Transfer Antar Dompet",
   "wa.from": "Dari",
