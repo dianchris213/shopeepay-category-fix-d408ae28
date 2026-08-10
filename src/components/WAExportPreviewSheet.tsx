@@ -11,19 +11,41 @@ type Props = { open: boolean; onClose: () => void };
 
 /**
  * Shows the exact WhatsApp text before anything leaves the app, so an export
- * can never surprise the user with stale or wrong numbers.
+ * can never surprise the user with stale or wrong numbers. The wallet picker
+ * scopes the summary: no selection = every wallet.
  */
 export function WAExportPreviewSheet({ open, onClose }: Props) {
   const state = useFinance();
   const { t } = useT();
   const [copied, setCopied] = useState(false);
+  const [walletIds, setWalletIds] = useState<string[]>([]);
+
+  const allSelected = walletIds.length === 0;
   // Freeze the summary while the sheet is open so the preview matches the send.
-  const summary = useMemo(() => (open ? buildWhatsAppSummary(state) : ""), [open, state]);
+  const summary = useMemo(
+    () => (open ? buildWhatsAppSummary(state, new Date(), { walletIds }) : ""),
+    [open, state, walletIds],
+  );
 
   // Usage metric: how often the export preview is actually looked at.
   useEffect(() => {
     if (open) trackUsage("wa_export_preview_opened");
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    setCopied(false);
+  }, [open]);
+
+  // Drop wallets that disappeared while the sheet was open.
+  useEffect(() => {
+    setWalletIds((ids) => ids.filter((id) => state.accounts.some((a) => a.id === id)));
+  }, [state.accounts]);
+
+  function toggleWallet(id: string) {
+    setCopied(false);
+    setWalletIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  }
 
   function copy() {
     void navigator.clipboard?.writeText(summary).then(() => {
@@ -37,9 +59,45 @@ export function WAExportPreviewSheet({ open, onClose }: Props) {
     onClose();
   }
 
+  const chip = (active: boolean) =>
+    `tap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+      active ? "bg-primary text-primary-foreground" : "glass text-muted-foreground"
+    }`;
+
   return (
     <Sheet open={open} onClose={onClose} title={t("wap.title")}>
       <p className="text-muted-foreground mt-3 text-[11px] leading-relaxed">{t("wap.hint")}</p>
+
+      <p className="text-muted-foreground mt-4 text-[11px] font-semibold tracking-widest uppercase">
+        {t("wap.scope")}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2" data-testid="wa-export-wallets">
+        <button
+          type="button"
+          aria-pressed={allSelected}
+          onClick={() => {
+            setCopied(false);
+            setWalletIds([]);
+          }}
+          className={chip(allSelected)}
+        >
+          {t("wap.allWallets")}
+        </button>
+        {state.accounts.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            aria-pressed={walletIds.includes(a.id)}
+            onClick={() => toggleWallet(a.id)}
+            className={chip(walletIds.includes(a.id))}
+          >
+            {a.name}
+          </button>
+        ))}
+      </div>
+      {state.accounts.length === 0 && (
+        <p className="text-muted-foreground mt-2 text-[11px]">{t("wap.noWallets")}</p>
+      )}
 
       <pre
         data-testid="wa-export-preview"
@@ -47,7 +105,7 @@ export function WAExportPreviewSheet({ open, onClose }: Props) {
         role="region"
         aria-live="polite"
         aria-label={t("wap.title")}
-        className="glass mt-3 max-h-[46vh] overflow-auto rounded-2xl p-3.5 text-[11px] leading-relaxed whitespace-pre-wrap"
+        className="glass mt-3 max-h-[38vh] overflow-auto rounded-2xl p-3.5 text-[11px] leading-relaxed whitespace-pre-wrap"
       >
         {summary}
       </pre>
