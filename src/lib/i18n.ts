@@ -375,6 +375,9 @@ const en = {
   "wap.send": "Send to WhatsApp",
   "wap.copy": "Copy text",
   "wap.copied": "Summary copied",
+  "wap.scope": "Wallets to export",
+  "wap.allWallets": "All wallets",
+  "wap.noWallets": "No wallets to pick yet.",
 
   /* wallet actions */
   "wa.transferTitle": "Inter-Wallet Transfer",
