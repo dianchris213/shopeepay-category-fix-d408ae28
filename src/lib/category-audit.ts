@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import type { Category } from "@/lib/categories-store";
 
 /**
@@ -80,7 +81,7 @@ type AuditRow = {
   action: CategoryAuditAction;
   category_name: string;
   category_type: string;
-  details: Record<string, unknown>;
+  details: Json;
 };
 
 /** Rows describing the transition from one category list to the next. */
