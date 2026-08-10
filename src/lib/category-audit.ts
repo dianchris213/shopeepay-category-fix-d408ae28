@@ -36,7 +36,6 @@ export type CategoryAuditEntry = {
     wallet_name?: string;
     wallet_type?: string;
     amount?: number;
-    [key: string]: unknown;
   };
 };
 
