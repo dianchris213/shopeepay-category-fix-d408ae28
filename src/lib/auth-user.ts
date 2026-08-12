@@ -25,7 +25,8 @@ export class AuthRequiredError extends Error {
 export function isMissingAuthUserError(error: unknown): boolean {
   if (!error) return false;
   const e = error as { code?: unknown; message?: unknown; details?: unknown; hint?: unknown };
-  const text = `${e.code ?? ""} ${e.message ?? ""} ${e.details ?? ""} ${e.hint ?? ""}`.toLowerCase();
+  const text =
+    `${e.code ?? ""} ${e.message ?? ""} ${e.details ?? ""} ${e.hint ?? ""}`.toLowerCase();
   if (text.includes("user_id_fkey")) return true;
   return text.includes("23503") && text.includes("user_id");
 }

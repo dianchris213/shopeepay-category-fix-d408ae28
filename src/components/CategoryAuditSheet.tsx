@@ -68,7 +68,11 @@ export function CategoryAuditSheet({ open, onClose }: Props) {
       <p className="text-muted-foreground mt-3 text-[11px] leading-relaxed">{t("audit.hint")}</p>
 
       <div className="mt-3 flex gap-2">
-        <button type="button" className={tabClass(tab === "changes")} onClick={() => setTab("changes")}>
+        <button
+          type="button"
+          className={tabClass(tab === "changes")}
+          onClick={() => setTab("changes")}
+        >
           {t("audit.tabChanges")}
         </button>
         <button type="button" className={tabClass(tab === "rules")} onClick={() => setTab("rules")}>
@@ -85,7 +89,10 @@ export function CategoryAuditSheet({ open, onClose }: Props) {
         </div>
       )}
 
-      <div className="mt-3 mb-4 max-h-[52vh] space-y-2 overflow-auto" data-testid="category-audit-list">
+      <div
+        className="mt-3 mb-4 max-h-[52vh] space-y-2 overflow-auto"
+        data-testid="category-audit-list"
+      >
         {loading && (
           <p className="text-muted-foreground flex items-center gap-2 py-6 text-[12px]">
             <Loader2 className="size-4 animate-spin" /> {t("audit.loading")}
@@ -117,9 +124,7 @@ export function CategoryAuditSheet({ open, onClose }: Props) {
               <article key={entry.id} className="glass rounded-2xl p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[12px] font-semibold">
-                    {t(
-                      (actionLabel[entry.action] ?? "audit.other") as Parameters<typeof t>[0],
-                    )}
+                    {t((actionLabel[entry.action] ?? "audit.other") as Parameters<typeof t>[0])}
                   </p>
                   <span className="text-muted-foreground shrink-0 text-[10px] tabular-nums">
                     {when(entry.created_at, lang)}

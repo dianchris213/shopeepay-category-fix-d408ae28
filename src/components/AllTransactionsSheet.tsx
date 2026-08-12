@@ -165,6 +165,10 @@ export function AllTransactionsSheet({
     setVisible(false);
     const t = window.setTimeout(() => setMounted(false), DURATION);
     return () => window.clearTimeout(t);
+    // restoreFilters is re-created every render (it closes over `defaults`); we
+    // deliberately restore only when the sheet transitions open/closed, so it
+    // must stay out of the dependency array.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   useEffect(() => {

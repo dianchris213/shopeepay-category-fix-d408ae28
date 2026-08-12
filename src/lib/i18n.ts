@@ -376,10 +376,12 @@ const en = {
   "wap.copy": "Copy text",
   "wap.copied": "Summary copied",
   "audit.title": "Category audit",
-  "audit.hint": "Every category edit is stored with a before \u2192 after snapshot, plus the enforcement history of the mandatory-category rule.",
+  "audit.hint":
+    "Every category edit is stored with a before \u2192 after snapshot, plus the enforcement history of the mandatory-category rule.",
   "audit.tabChanges": "Changes",
   "audit.tabRules": "Rule history",
-  "audit.ruleState": "Rule active: an expense on a ShopeePay/Driver wallet can never be saved without a category. It is enforced in the app, in the server function and in the database.",
+  "audit.ruleState":
+    "Rule active: an expense on a ShopeePay/Driver wallet can never be saved without a category. It is enforced in the app, in the server function and in the database.",
   "audit.created": "Category created",
   "audit.updated": "Category updated",
   "audit.deleted": "Category deleted",
@@ -939,10 +941,12 @@ const id: Record<TranslationKey, string> = {
   "wap.copy": "Salin teks",
   "wap.copied": "Ringkasan disalin",
   "audit.title": "Audit kategori",
-  "audit.hint": "Setiap perubahan kategori tersimpan lengkap dengan kondisi sebelum \u2192 sesudah, beserta riwayat penerapan aturan wajib kategori.",
+  "audit.hint":
+    "Setiap perubahan kategori tersimpan lengkap dengan kondisi sebelum \u2192 sesudah, beserta riwayat penerapan aturan wajib kategori.",
   "audit.tabChanges": "Perubahan",
   "audit.tabRules": "Riwayat aturan",
-  "audit.ruleState": "Aturan aktif: pengeluaran pada dompet ShopeePay/Driver tidak bisa disimpan tanpa kategori. Diterapkan di aplikasi, di server, dan di database.",
+  "audit.ruleState":
+    "Aturan aktif: pengeluaran pada dompet ShopeePay/Driver tidak bisa disimpan tanpa kategori. Diterapkan di aplikasi, di server, dan di database.",
   "audit.created": "Kategori dibuat",
   "audit.updated": "Kategori diubah",
   "audit.deleted": "Kategori dihapus",

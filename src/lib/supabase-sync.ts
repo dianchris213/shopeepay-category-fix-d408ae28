@@ -28,7 +28,6 @@ import {
   defaultCategories,
   getCategories,
   hydrateCategories,
-
   setCategorySyncHandler,
   type Category,
   type CategoryKind,
@@ -201,10 +200,7 @@ function diff<T extends { id: string }>(prev: T[], next: T[]) {
  * When no session can be recovered the write is dropped and the user is asked
  * to sign in again instead of the queue retry-storming an unowned payload.
  */
-export function authedWrite(
-  scope: string,
-  send: (uid: string) => PromiseLike<{ error: unknown }>,
-) {
+export function authedWrite(scope: string, send: (uid: string) => PromiseLike<{ error: unknown }>) {
   run(scope, async () => {
     let uid: string;
     try {
@@ -360,7 +356,6 @@ export async function hydrateFromCloud(uid: string) {
     categories = await seedCategories(uid);
     if (isStale()) return;
   }
-
 
   const profile = profileRes.data;
   // Preferences fall back to what the device already has, never to hard-coded

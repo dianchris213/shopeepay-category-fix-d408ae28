@@ -74,6 +74,9 @@ export function SystemStatusSheet({ open, onClose }: { open: boolean; onClose: (
     enabled: open,
     staleTime: 30_000,
   });
+  // dataUpdatedAt is not read inside the memo, but it is a deliberate trigger:
+  // recompute the local cache size each time a refetch lands.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const cache = useMemo(() => (open ? localCacheSize() : "—"), [open, query.dataUpdatedAt]);
 
   const online = !query.isError;

@@ -27,9 +27,7 @@ test("shopeepay defaults survive repeated tab and wallet toggling", async ({ pag
     await page.getByRole("button", { name: /^income$/i }).click();
     await shopeepay.click();
     await expect(categoryGroup.getByRole("button")).toHaveCount(1);
-    await expect(categoryGroup.getByRole("button", { pressed: true })).toContainText(
-      /driver cod/i,
-    );
+    await expect(categoryGroup.getByRole("button", { pressed: true })).toContainText(/driver cod/i);
 
     // Expense + Shopeepay: no chip at all, plus the quick-create hint.
     await page.getByRole("button", { name: /^expense$/i }).click();

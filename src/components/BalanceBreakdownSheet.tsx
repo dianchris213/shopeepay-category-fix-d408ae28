@@ -14,7 +14,6 @@ export function BalanceBreakdownSheet({ open, onClose }: Props) {
   // Mirrors the home total: a non-positive Shopee Pay balance stays isolated.
   const total = totalBalance(state);
 
-
   return (
     <Sheet open={open} onClose={onClose} title={t("bb.title")}>
       <div className="glass-hero mt-4 rounded-3xl p-5">

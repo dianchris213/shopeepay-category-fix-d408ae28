@@ -325,7 +325,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   // the cached access token is often stale. Re-verify (and refresh) on every
   // foreground transition so the first tap after resuming never 401s.
   useEffect(() => {
-    if (!session) return;
+    if (!session?.user.id) return;
     return watchSessionLifecycle(() => {
       void verifySession().then((ok) => {
         if (!ok) {
@@ -340,7 +340,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   // long-lived tab refreshes silently instead of discovering a dead token on
   // the next query. Revoked sessions tear the sync down immediately.
   useEffect(() => {
-    if (!session) return;
+    if (!session?.user.id) return;
     return startProactiveRefresh(() => {
       stopCloudSync();
       setReady(false);

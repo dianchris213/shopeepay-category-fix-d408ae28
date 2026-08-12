@@ -185,7 +185,8 @@ function Index() {
                   income - expense < 0 ? "text-expense" : "text-income"
                 }`}
               >
-                {t("home.net")} {income - expense < 0 ? "−" : "+"} {money(Math.abs(income - expense))}
+                {t("home.net")} {income - expense < 0 ? "−" : "+"}{" "}
+                {money(Math.abs(income - expense))}
               </span>
             </div>
 

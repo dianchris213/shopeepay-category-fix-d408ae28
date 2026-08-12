@@ -30,7 +30,9 @@ test("category filter and validation behave per wallet and per tab", async ({ pa
 
   // 1) No wallet picked yet → no chips at all, with an explicit prompt.
   await expect(categoryGroup.getByRole("button")).toHaveCount(0);
-  await expect(page.getByTestId("tx-empty-categories")).toContainText(/select a wallet source first/i);
+  await expect(page.getByTestId("tx-empty-categories")).toContainText(
+    /select a wallet source first/i,
+  );
 
   // 2) Expense + ShopeePay → empty list + quick create link.
   await shopeepay.click();
